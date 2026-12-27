@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  /* =========================================================
+     SmartCare Clinical SaaS — Official Design Tokens
+     ========================================================= */
+
+  /* Brand & Neutrals */
+  --color-navy-950: #0e1f31;
+  --color-navy-900: #142C45; /* Primary Navy */
+  --color-navy-800: #203B57; /* Secondary Navy */
+  --color-navy-700: #2b4d6f;
+  --color-navy-600: #39628a;
+  --color-navy-500: #4c78a3;
+  --color-navy-400: #7095b8;
+  --color-navy-300: #99b6d1;
+  --color-navy-200: #c3d5e6;
+  --color-navy-100: #e2ebf4;
+  --color-navy-50:  #f1f5f9;
+
+  --color-teal-900: #0d4a4e;
+  --color-teal-800: #105e63;
+  --color-teal-700: #116c71;
+  --color-teal-600: #147D83; /* Teal Accent */
+  --color-teal-500: #1b949b;
+  --color-teal-400: #3aabb1;
+  --color-teal-300: #6fc5ca;
+  --color-teal-200: #a5dcdf;
+  --color-teal-100: #d1ebed;
+  --color-teal-50:  #E8F4F3; /* Light Teal */
+
+  /* Surfaces & Typography */
+  --color-page: #F4F7FA;
+  --color-surface: #FFFFFF;
+  --color-ink: #1D2939;
+  --color-ink-muted: #667085;
+  --color-line: #E4E9EF;
+
+  /* Semantic Status Colors */
+  --color-success: #16845B;
+  --color-success-soft: #ECF7F2;
+  --color-success-border: #C3E5D5;
+
+  --color-warning: #C58B32;
+  --color-warning-soft: #FCF6EA;
+  --color-warning-border: #EED9B2;
+
+  --color-danger: #D65353;
+  --color-danger-soft: #FBEFEF;
+  --color-danger-border: #F2CCCC;
+
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Restrained Enterprise Shadows */
+  --shadow-card: 0 1px 2px 0 rgb(20 44 69 / 0.04);
+  --shadow-card-hover: 0 4px 10px -2px rgb(20 44 69 / 0.06), 0 1px 3px 0 rgb(20 44 69 / 0.04);
+  --shadow-overlay: 0 10px 28px -6px rgb(20 44 69 / 0.14), 0 2px 8px -2px rgb(20 44 69 / 0.06);
+
+  /* Consistent Border Radii */
+  --radius-control: 0.5rem;
+  --radius-card: 0.625rem;
+  --radius-modal: 0.75rem;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--color-ink);
+    background-color: var(--color-page);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--color-ink);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  /* Tabular numerals for clinical metrics, tokens, fees, dates */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Accessible keyboard focus indicator */
+  :focus-visible {
+    outline: 2px solid var(--color-teal-600);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle custom scrollbars for sidebar & dense clinical tables */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .print-area {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
